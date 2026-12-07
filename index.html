@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Bluetooth Scanner — Explore BLE devices from your browser</title>
+<meta name="description" content="Scan, inspect and log nearby Bluetooth Low Energy devices entirely in the browser with the Web Bluetooth API. No install, no native app.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>🔵 Web Bluetooth Scanner</h1>
+  <p class="tagline">Scan, inspect and log nearby BLE devices — entirely in your browser. No install, no native app.</p>
+  <p id="support" class="support"></p>
+</header>
+
+<main>
+  <section class="controls" aria-label="Scan controls">
+    <div class="row">
+      <label>Device name filter <input id="nameFilter" type="text" placeholder="e.g. ESP32, Heart Rate" autocomplete="off"></label>
+      <label>Service UUID filter <input id="serviceFilter" type="text" placeholder="e.g. 0x180D or full UUID" autocomplete="off"></label>
+      <label class="check"><input id="allDevices" type="checkbox" checked> Accept all devices</label>
+    </div>
+    <div class="row">
+      <button id="scanBtn" class="primary">Start scan</button>
+      <button id="mockBtn">Simulate a device (no hardware)</button>
+      <button id="clearBtn">Clear list</button>
+      <button id="exportJsonBtn" disabled>Export JSON</button>
+      <button id="exportCsvBtn" disabled>Export CSV</button>
+      <span id="status" class="status" role="status">Idle</span>
+    </div>
+    <p class="hint">Web Bluetooth needs Chrome / Edge on desktop or Android, served over HTTPS or localhost, and a user gesture to start scanning. The browser shows its own device picker — this page never sees devices you don't pick.</p>
+  </section>
+
+  <section aria-label="Discovered devices">
+    <h2>Discovered devices <span id="count" class="count">0</span></h2>
+    <table id="deviceTable">
+      <thead>
+        <tr><th>Name</th><th>ID</th><th>RSSI</th><th>Services</th><th>First seen</th><th></th></tr>
+      </thead>
+      <tbody id="deviceBody">
+        <tr class="empty"><td colspan="6">No devices yet. Start a scan — or try the simulator.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section aria-label="Event log">
+    <h2>Event log</h2>
+    <div class="row">
+      <button id="copyLogBtn" disabled>Copy log</button>
+      <button id="clearLogBtn">Clear log</button>
+    </div>
+    <pre id="log" class="log" aria-live="polite"></pre>
+  </section>
+
+  <section id="detail" class="detail" hidden aria-label="Device detail">
+    <h2>Device detail — <span id="detailName"></span></h2>
+    <p><strong>ID:</strong> <code id="detailId"></code></p>
+    <p><strong>Connected:</strong> <span id="detailConnected"></span></p>
+    <div class="row">
+      <button id="connectBtn" class="primary">Connect &amp; list services</button>
+      <button id="disconnectBtn" disabled>Disconnect</button>
+      <button id="closeDetailBtn">Close</button>
+    </div>
+    <div id="services"></div>
+  </section>
+
+  <section class="about">
+    <h2>What this is for</h2>
+    <ul>
+      <li><strong>Debugging BLE firmware</strong> — check that your ESP32 / nRF / Arduino advertises the services you expect, before reaching for nRF Connect.</li>
+      <li><strong>Learning Web Bluetooth</strong> — the source is a single readable <code>app.js</code> (~350 lines) with no dependencies.</li>
+      <li><strong>Logging</strong> — every discovery and service read is timestamped and exportable as JSON or CSV.</li>
+    </ul>
+    <h2>Privacy</h2>
+    <p>Everything runs locally in your browser. Discovered devices, logs and exports never leave your machine. The page makes no network requests at all.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Built with the <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Bluetooth_API">Web Bluetooth API</a>. MIT licensed — <a href="https://github.com/shunichi19990314-oss/web-bluetooth-scanner">source on GitHub</a>.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
