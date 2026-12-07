@@ -1,0 +1,36 @@
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0 auto; max-width: 960px; padding: 0 16px 48px; line-height: 1.5; }
+header { padding: 24px 0 8px; }
+h1 { margin: 0; font-size: 1.8rem; }
+h2 { margin-top: 28px; font-size: 1.2rem; }
+.tagline { margin: 4px 0 0; color: #666; }
+.support { font-weight: 600; }
+.support.ok { color: #1a7f37; }
+.support.no { color: #cf222e; }
+.controls { border: 1px solid #ccc; border-radius: 8px; padding: 16px; margin-top: 16px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 8px 0; }
+.row label { display: flex; flex-direction: column; font-size: .85rem; gap: 2px; }
+.row label.check { flex-direction: row; align-items: center; gap: 6px; margin-top: 16px; }
+input[type=text] { padding: 7px 9px; border: 1px solid #aaa; border-radius: 6px; min-width: 220px; font: inherit; }
+button { padding: 8px 14px; border-radius: 6px; border: 1px solid #888; background: #f6f6f6; cursor: pointer; font: inherit; }
+button.primary { background: #0969da; color: #fff; border-color: #0969da; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button:hover:not(:disabled) { filter: brightness(1.05); }
+.status { font-weight: 600; }
+.hint { font-size: .85rem; color: #666; }
+.count { background: #eee; border-radius: 10px; padding: 1px 8px; font-size: .85rem; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; vertical-align: top; }
+th { background: #f6f6f6; }
+td code, p code { word-break: break-all; }
+tr.empty td { color: #888; text-align: center; padding: 20px; }
+.log { background: #111; color: #d6ffd6; border-radius: 8px; padding: 12px; min-height: 140px; max-height: 320px; overflow: auto; font-size: .82rem; white-space: pre-wrap; }
+.detail { border: 1px solid #0969da; border-radius: 8px; padding: 16px; margin-top: 24px; }
+.service { border: 1px solid #ddd; border-radius: 6px; padding: 10px; margin: 10px 0; }
+.service h3 { margin: 0 0 6px; font-size: 1rem; }
+.char { margin-left: 12px; font-size: .9rem; }
+.char ul { margin: 4px 0; }
+.about ul { padding-left: 20px; }
+footer { margin-top: 32px; border-top: 1px solid #ddd; padding-top: 12px; font-size: .85rem; color: #666; }
+@media (max-width: 640px) { input[type=text] { min-width: 0; width: 100%; } table { font-size: .8rem; } }
